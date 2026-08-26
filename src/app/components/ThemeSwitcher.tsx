@@ -8,6 +8,19 @@ type ThemeContextType = {
   toggleTheme: () => void;
 };
 
+const THEME_COLORS: Record<Theme, string> = {
+  dark: "#0a0a0a",
+  light: "#f8f9fa",
+};
+
+// Keep the mobile browser chrome tinted with the active theme
+const applyTheme = (theme: Theme) => {
+  document.documentElement.setAttribute("data-theme", theme);
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", THEME_COLORS[theme]);
+};
+
 const ThemeContext = createContext<ThemeContextType>({
   theme: "dark",
   toggleTheme: () => {},
@@ -26,13 +39,13 @@ export const ThemeSwitcherProvider = ({ children }: { children: React.ReactNode 
     // state on mount, to avoid a hydration mismatch — not a cascading update.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(initialTheme);
-    document.documentElement.setAttribute("data-theme", initialTheme);
+    applyTheme(initialTheme);
   }, []);
 
   const toggleTheme = () => {
     setTheme((prev) => {
       const next = prev === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", next);
+      applyTheme(next);
       localStorage.setItem("theme", next);
       return next;
     });

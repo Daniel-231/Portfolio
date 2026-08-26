@@ -78,11 +78,12 @@ export const metadata: Metadata = {
   },
 };
 
+// Tints the mobile browser chrome (status bar / toolbar) so it matches the page
+// instead of showing white bars. The theme here is a manual toggle rather than
+// prefers-color-scheme, so a single tag that ThemeSwitcher rewrites on switch
+// stays correct where media-scoped tags would follow the OS instead.
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-    { media: "(prefers-color-scheme: light)", color: "#f8f9fa" },
-  ],
+  themeColor: "#0a0a0a",
 };
 
 export default function RootLayout({
