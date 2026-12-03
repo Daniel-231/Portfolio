@@ -3,9 +3,12 @@
 import Link from "next/link";
 import React from "react";
 import { useTheme } from "@/app/components/ThemeSwitcher";
+import CvModal from "@/app/components/CvModal";
+import { profile } from "@/app/data/profile";
 import { LightbulbOff, LightbulbIcon } from "lucide-react";
 
-export default function Sidebar(): React.ReactNode {
+// `cv` is rendered on the server (see layout.tsx) and slotted into the pop-up.
+export default function Sidebar({ cv }: { cv: React.ReactNode }): React.ReactNode {
   const { theme, toggleTheme } = useTheme();
 
   return (
@@ -14,7 +17,7 @@ export default function Sidebar(): React.ReactNode {
         {/* Top row: location left, theme button right */}
         <div className="flex items-center justify-between mb-4">
           <p className="text-sm font-medium tracking-widest uppercase opacity-60">
-            Full-Stack Developer · Athens, Greece
+            {profile.role} · {profile.location}
           </p>
 
           <button
@@ -44,9 +47,7 @@ export default function Sidebar(): React.ReactNode {
           className="max-w-xl opacity-70 leading-relaxed mb-10"
           style={{ fontSize: "1.1rem" }}
         >
-          I build and ship full-stack web applications end-to-end -
-          from web scraping pipelines deployed on AWS EC2 to AI chatbots
-          with PDF reference handling. Two roles, real production code.
+          {profile.summary}
         </p>
 
         <div className="flex flex-wrap gap-4">
@@ -67,8 +68,9 @@ export default function Sidebar(): React.ReactNode {
           >
             Experience
           </Link>
+          <CvModal>{cv}</CvModal>
           <a
-            href="https://linkedin.com/in/daniel-klimenko"
+            href={profile.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             className="px-6 py-3 rounded-md font-medium text-sm tracking-wide border opacity-60 hover:opacity-100 transition-opacity"
@@ -77,7 +79,7 @@ export default function Sidebar(): React.ReactNode {
             LinkedIn ↗
           </a>
           <a
-            href="https://github.com/Daniel-231"
+            href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
             className="px-6 py-3 rounded-md font-medium text-sm tracking-wide border opacity-60 hover:opacity-100 transition-opacity"

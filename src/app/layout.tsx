@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Sidebar from "@/app/components/Sidebar";
+import CvContent from "@/app/components/CvContent";
 import { ThemeSwitcherProvider } from "./components/ThemeSwitcher";
 import { DM_Sans, Sniglet } from "next/font/google";
 import "./globals.css";
@@ -105,7 +106,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <ThemeSwitcherProvider>
-          <Sidebar />
+          <Sidebar cv={<CvContent />} />
           {children}
         </ThemeSwitcherProvider>
       </body>

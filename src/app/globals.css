@@ -14,6 +14,7 @@
   --accent: #a855f7;
   --accent-gradient: linear-gradient(135deg, #a855f7, #c084fc);
   --accent-soft: rgba(168, 85, 247, 0.12);
+  --surface: #141416;
 }
 
 /* ====================== ====================== */
@@ -27,6 +28,7 @@
   --accent-soft: rgba(109, 40, 217, 0.07);
   --card-border: rgba(15, 23, 42, 0.12);
   --card-bg: rgba(255, 255, 255, 0.92);
+  --surface: #ffffff;
 }
 
 /* Light mode body */
@@ -179,6 +181,57 @@ body::before {
 /* Timeline line */
 .timeline-line {
   background: var(--accent-gradient);
+}
+
+/* ====================== CV POP-UP ====================== */
+/* Stop the page behind the pop-up from scrolling while it is open */
+html:has(.cv-dialog[open]) {
+  overflow: hidden;
+}
+
+.cv-dialog {
+  margin: auto;
+  width: min(100% - 2rem, 52rem);
+  max-width: none;
+  max-height: min(100dvh - 2rem, 64rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+}
+
+.cv-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+/* Solid bar so CV text does not show through while scrolling */
+.cv-dialog-bar {
+  background: var(--surface);
+}
+
+.cv-dialog[open] {
+  animation: cvIn 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes cvIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-dialog[open] {
+    animation: none;
+  }
 }
 
 /* ====================== ANIMATIONS ====================== */

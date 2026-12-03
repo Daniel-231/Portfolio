@@ -1,59 +1,11 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-
-// Icons
-import ReactOriginalIcon from "react-devicons/react/original";
-import NextjsOriginalIcon from "react-devicons/nextjs/original";
-import TypescriptOriginalIcon from "react-devicons/typescript/original";
-import PythonOriginalIcon from "react-devicons/python/original";
-import NodejsOriginalIcon from "react-devicons/nodejs/original";
-import MongodbOriginalIcon from "react-devicons/mongodb/original";
-import DatabaseOriginalIcon from "react-devicons/sqldeveloper/original";
-import AWSOriginalIcon from "react-devicons/amazonwebservices/original-wordmark";
-import FlaskOriginalIcon from "react-devicons/flask/original";
-import GitOriginalIcon from "react-devicons/git/original";
-import TailwindOriginalIcon from "react-devicons/tailwindcss/original";
-import BootstrapOriginalIcon from "react-devicons/bootstrap/plain";
-import SQLAlchemyOriginalIcon from "react-devicons/sqlalchemy/original";
-import ExpressOriginalIcon from "react-devicons/express/original";
-
-type Skill = {
-  name: string;
-  icon: React.ElementType;
-  // Single-colour black logos: draw them in the text colour so they stay
-  // visible on the dark theme.
-  mono?: boolean;
-};
+import { profile } from "@/app/data/profile";
+import { skills } from "@/app/data/skills";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-};
-
-const skills: Record<string, Skill[]> = {
-  frontend: [
-    { name: "React.js", icon: ReactOriginalIcon },
-    { name: "Next.js", icon: NextjsOriginalIcon },
-    { name: "React Native", icon: ReactOriginalIcon },
-    { name: "TypeScript", icon: TypescriptOriginalIcon },
-    { name: "Tailwind", icon: TailwindOriginalIcon },
-    { name: "Bootstrap", icon: BootstrapOriginalIcon },
-  ],
-  data: [
-    { name: "MongoDB", icon: MongodbOriginalIcon },
-    { name: "SQL", icon: DatabaseOriginalIcon },
-    { name: "SQLAlchemy", icon: SQLAlchemyOriginalIcon },
-  ],
-  tools: [
-    { name: "AWS EC2", icon: AWSOriginalIcon },
-    { name: "Git", icon: GitOriginalIcon },
-  ],
-  backend: [
-    { name: "Node.js", icon: NodejsOriginalIcon },
-    { name: "Express.js", icon: ExpressOriginalIcon, mono: true },
-    { name: "Python", icon: PythonOriginalIcon },
-    { name: "Flask", icon: FlaskOriginalIcon, mono: true },
-  ],
 };
 
 export default function Home(): React.ReactNode {
@@ -65,7 +17,8 @@ export default function Home(): React.ReactNode {
           MY SKILLS
         </p>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-10 lg:gap-x-16 gap-y-12">
+        {/* One column below 380px: two columns are narrower than the widest pill */}
+        <div className="grid grid-cols-1 min-[380px]:grid-cols-2 md:grid-cols-4 gap-x-10 lg:gap-x-16 gap-y-12">
           {Object.entries(skills).map(([category, items]) => (
             <div key={category} className="space-y-5">
               <p className="text-sm font-medium uppercase tracking-widest opacity-50">
@@ -120,8 +73,8 @@ export default function Home(): React.ReactNode {
             label: "CONTACT",
             title: "Open to opportunities",
             period: "Athens, Greece • Remote",
-            desc: "danielklimenko20040426@gmail.com",
-            href: "mailto:danielklimenko20040426@gmail.com",
+            desc: profile.email,
+            href: `mailto:${profile.email}`,
           },
         ].map((card, index) => (
           <Link
