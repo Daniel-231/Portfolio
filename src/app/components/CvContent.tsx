@@ -18,7 +18,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
     <section className="mt-10">
       <h3
         className="text-xs font-medium tracking-[2px] uppercase pb-3 mb-5 border-b
-                   text-[var(--accent)]
+                   text-[color-mix(in_srgb,var(--foreground)_60%,transparent)]
                    border-[color-mix(in_srgb,var(--foreground)_12%,transparent)]"
       >
         {title}
