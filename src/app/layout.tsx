@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Sidebar from "@/app/components/Sidebar";
 import CvContent from "@/app/components/CvContent";
 import { ThemeSwitcherProvider } from "./components/ThemeSwitcher";
-import { DM_Sans, Sniglet } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import "./globals.css";
 
 
@@ -25,12 +25,6 @@ const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
   weight: ["400", "500", "700"],
-});
-
-const sniglet = Sniglet ({
-  variable: "--font-sniglet-var",
-  subsets: ["latin"],
-  weight: ["400", "800"],
 });
 
 
@@ -98,7 +92,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme={"dark"}
-      className={`${dmSans.variable} ${sniglet.variable} h-full antialiased`} // Passing Fonts
+      className={`${dmSans.variable} h-full antialiased`} // Passing Fonts
       suppressHydrationWarning // the inline script may change data-theme before hydration
     >
       <head>

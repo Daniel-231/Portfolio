@@ -21,7 +21,7 @@ Modern, minimalistic personal portfolio website built with **Next.js 16**, **Typ
 ## 📂 Pages
 
 - **`/`** — Home (Stack + Highlight Cards)
-- **`/experience`** — Detailed work experience with timeline
+- **`/experience`** — Work experience
 - **`/projects`** — Project showcase
 
 ## 📄 License
@@ -53,3 +53,4 @@ npm install
 
 # Run development server
 npm run dev
+```
