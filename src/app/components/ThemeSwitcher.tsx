@@ -21,6 +21,23 @@ const applyTheme = (theme: Theme) => {
     ?.setAttribute("content", THEME_COLORS[theme]);
 };
 
+const isTheme = (value: string | null): value is Theme =>
+  value === "light" || value === "dark";
+
+// Saved choice first, then the OS preference. Mirrors the inline script in
+// layout.tsx, which applies the same result before first paint.
+const resolveTheme = (): Theme => {
+  try {
+    const saved = localStorage.getItem("theme");
+    if (isTheme(saved)) return saved;
+  } catch {
+    // localStorage can be unavailable (private mode, blocked storage)
+  }
+  return window.matchMedia("(prefers-color-scheme: light)").matches
+    ? "light"
+    : "dark";
+};
+
 const ThemeContext = createContext<ThemeContextType>({
   theme: "dark",
   toggleTheme: () => {},
@@ -31,10 +48,7 @@ export const ThemeSwitcherProvider = ({ children }: { children: React.ReactNode 
 
   // Sync with html[data-theme] on mount + avoid hydration mismatch
   useEffect(() => {
-    const saved = localStorage.getItem("theme") as Theme | null;
-    const htmlTheme = document.documentElement.getAttribute("data-theme") as Theme | null;
-    
-    const initialTheme = saved || htmlTheme || "dark";
+    const initialTheme = resolveTheme();
     // One-time sync from localStorage/DOM (unavailable during SSR) into React
     // state on mount, to avoid a hydration mismatch — not a cascading update.
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -46,7 +60,11 @@ export const ThemeSwitcherProvider = ({ children }: { children: React.ReactNode 
     setTheme((prev) => {
       const next = prev === "light" ? "dark" : "light";
       applyTheme(next);
-      localStorage.setItem("theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // theme still applies for this visit
+      }
       return next;
     });
   };

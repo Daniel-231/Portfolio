@@ -10,8 +10,26 @@ import CssOriginalIcon from "react-devicons/css3/original";
 import BootstrapOriginalIcon from "react-devicons/bootstrap/plain";
 import FlaskOriginalIcon from "react-devicons/flask/original";
 import AzureOriginalIcon from "react-devicons/azure/original-wordmark";
+import JavascriptOriginalIcon from "react-devicons/javascript/original";
 
-const experiences = [
+type Tag = {
+    name: string;
+    icon: React.ElementType;
+    // Single-colour black logos: draw them in the text colour so they stay
+    // visible on the dark theme.
+    mono?: boolean;
+};
+
+type ExperienceEntry = {
+    title: string;
+    company: string;
+    location: string;
+    period: string;
+    bullets: string[];
+    tags: Tag[];
+};
+
+const experiences: ExperienceEntry[] = [
     {
         title: "Software Development Intern",
         company: "Trust-IT Security Intelligence",
@@ -43,9 +61,9 @@ const experiences = [
         tags: [
             { name: "HTML", icon: HtmlOriginalIcon },
             { name: "CSS", icon: CssOriginalIcon },
-            { name: "JavaScript", icon: NodejsOriginalIcon },
+            { name: "JavaScript", icon: JavascriptOriginalIcon },
             { name: "Bootstrap", icon: BootstrapOriginalIcon },
-            { name: "Flask", icon: FlaskOriginalIcon },
+            { name: "Flask", icon: FlaskOriginalIcon, mono: true },
             { name: "Python", icon: PythonOriginalIcon },
             { name: "Azure", icon: AzureOriginalIcon },
         ],
@@ -56,6 +74,7 @@ export const metadata: Metadata = {
     title: "Experience",
     description:
         "Work experience — internship and freelance software engineering roles held by Daniil Klimenko.",
+    alternates: { canonical: "/experience" },
 };
 
 export default function Experience(): React.ReactNode {
@@ -82,20 +101,26 @@ export default function Experience(): React.ReactNode {
 
                         <ul className="space-y-3 mb-8">
                             {exp.bullets.map((bullet, j) => (
-                                <li key={j} className="text-sm opacity-75 leading-relaxed pl-4 relative before:content-['•'] before:absolute before:left-0 before:text-white/30">
+                                <li key={j} className="text-sm opacity-75 leading-relaxed pl-4 relative before:content-['•'] before:absolute before:left-0 before:opacity-40">
                                     {bullet}
                                 </li>
                             ))}
                         </ul>
 
                         <div className="flex flex-wrap gap-3">
-                            {exp.tags.map(({ name, icon: Icon }) => (
+                            {exp.tags.map(({ name, icon: Icon, mono }) => (
                                 <div
                                     key={name}
-                                    className="flex items-center gap-2 px-5 py-2.5 rounded-3xl text-sm font-medium 
-                                               bg-white/5 border border-white/10 hover:bg-white/10 transition-all"
+                                    className="flex items-center gap-2 px-5 py-2.5 rounded-3xl text-sm font-medium
+                                               border transition-all
+                                               bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)]
+                                               border-[color-mix(in_srgb,var(--foreground)_18%,transparent)]
+                                               hover:bg-[color-mix(in_srgb,var(--foreground)_9%,transparent)]"
                                 >
-                                    {Icon && <Icon size="18px" />}
+                                    <Icon
+                                        size="18px"
+                                        {...(mono && { color: "currentColor", fill: "currentColor" })}
+                                    />
                                     {name}
                                 </div>
                             ))}

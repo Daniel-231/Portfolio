@@ -6,10 +6,26 @@ import TailwindOriginalIcon from "react-devicons/tailwindcss/original";
 import NextjsOriginalIcon from "react-devicons/nextjs/original";
 import TypescriptOriginalIcon from "react-devicons/typescript/original";
 import FlaskOriginalIcon from "react-devicons/flask/original";
-import DatabaseOriginalIcon from "react-devicons/sqldeveloper/original";
+import PostgresqlOriginalIcon from "react-devicons/postgresql/original";
 import SqliteOriginalIcon from "react-devicons/sqlite/original";
 
-const projects = [
+type Tag = {
+    name: string;
+    icon: React.ElementType;
+    // Single-colour black logos: draw them in the text colour so they stay
+    // visible on the dark theme.
+    mono?: boolean;
+};
+
+type Project = {
+    title: string;
+    description: string;
+    link: string;
+    period: string;
+    tags: Tag[];
+};
+
+const projects: Project[] = [
     {
         title: "Portfolio",
         description: "This site. Minimal, dark-first personal portfolio built with Next.js and Tailwind. Fully responsive with a clean layout focused on readability.",
@@ -29,7 +45,7 @@ const projects = [
         period: "2025",
         tags: [
             { name: "React", icon: ReactOriginalIcon },
-            { name: "SQLlite", icon: SqliteOriginalIcon },
+            { name: "SQLite", icon: SqliteOriginalIcon },
             { name: "Node.js", icon: NodejsOriginalIcon },
             { name: "Tailwind", icon: TailwindOriginalIcon },
         ],
@@ -41,9 +57,9 @@ const projects = [
         period: "2025",
         tags: [
             { name: "React", icon: ReactOriginalIcon },
-            { name: "Typescript", icon: TypescriptOriginalIcon },
-            { name: "Postgres", icon: DatabaseOriginalIcon },
-            { name: "Flask", icon: FlaskOriginalIcon },
+            { name: "TypeScript", icon: TypescriptOriginalIcon },
+            { name: "PostgreSQL", icon: PostgresqlOriginalIcon },
+            { name: "Flask", icon: FlaskOriginalIcon, mono: true },
         ],
     },
 ];
@@ -52,6 +68,7 @@ export const metadata: Metadata = {
     title: "Projects",
     description:
         "Personal projects by Daniil Klimenko — full-stack apps built with React, Next.js, Flask, and more.",
+    alternates: { canonical: "/projects" },
 };
 
 export default function Projects(): React.ReactNode {
@@ -86,7 +103,7 @@ export default function Projects(): React.ReactNode {
                         </p>
 
                         <div className="flex flex-wrap gap-2">
-                            {project.tags.map(({ name, icon: Icon }) => (
+                            {project.tags.map(({ name, icon: Icon, mono }) => (
                                 <span
                                     key={name}
                                     className="flex items-center gap-1.5 px-3 py-1.5 rounded text-sm font-medium
@@ -94,7 +111,10 @@ export default function Projects(): React.ReactNode {
                                                border border-[color-mix(in_srgb,var(--foreground)_12%,transparent)]
                                                hover:bg-[color-mix(in_srgb,var(--foreground)_12%,transparent)] transition-all"
                                 >
-                                    {Icon && <Icon size="14px" />}
+                                    <Icon
+                                        size="14px"
+                                        {...(mono && { color: "currentColor", fill: "currentColor" })}
+                                    />
                                     {name}
                                 </span>
                             ))}

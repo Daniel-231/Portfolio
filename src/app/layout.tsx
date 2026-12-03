@@ -56,9 +56,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Daniil Klimenko", url: siteUrl }],
   creator: "Daniil Klimenko",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     url: siteUrl,
@@ -86,6 +83,10 @@ export const viewport: Viewport = {
   themeColor: "#0a0a0a",
 };
 
+// Runs while the HTML is parsed, before first paint, so a saved or OS-preferred
+// light theme never flashes dark. Keep the logic in sync with ThemeSwitcher.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -97,7 +98,11 @@ export default function RootLayout({
       lang="en"
       data-theme={"dark"}
       className={`${dmSans.variable} ${sniglet.variable} h-full antialiased`} // Passing Fonts
+      suppressHydrationWarning // the inline script may change data-theme before hydration
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <ThemeSwitcherProvider>
           <Sidebar />

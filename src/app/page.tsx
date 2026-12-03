@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 
 // Icons
@@ -15,8 +16,21 @@ import GitOriginalIcon from "react-devicons/git/original";
 import TailwindOriginalIcon from "react-devicons/tailwindcss/original";
 import BootstrapOriginalIcon from "react-devicons/bootstrap/plain";
 import SQLAlchemyOriginalIcon from "react-devicons/sqlalchemy/original";
+import ExpressOriginalIcon from "react-devicons/express/original";
 
-const skills = {
+type Skill = {
+  name: string;
+  icon: React.ElementType;
+  // Single-colour black logos: draw them in the text colour so they stay
+  // visible on the dark theme.
+  mono?: boolean;
+};
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+const skills: Record<string, Skill[]> = {
   frontend: [
     { name: "React.js", icon: ReactOriginalIcon },
     { name: "Next.js", icon: NextjsOriginalIcon },
@@ -28,7 +42,7 @@ const skills = {
   data: [
     { name: "MongoDB", icon: MongodbOriginalIcon },
     { name: "SQL", icon: DatabaseOriginalIcon },
-    { name: "SQL-Alchemy", icon: SQLAlchemyOriginalIcon },
+    { name: "SQLAlchemy", icon: SQLAlchemyOriginalIcon },
   ],
   tools: [
     { name: "AWS EC2", icon: AWSOriginalIcon },
@@ -36,9 +50,9 @@ const skills = {
   ],
   backend: [
     { name: "Node.js", icon: NodejsOriginalIcon },
-    { name: "ExpressJS", icon: NodejsOriginalIcon },
+    { name: "Express.js", icon: ExpressOriginalIcon, mono: true },
     { name: "Python", icon: PythonOriginalIcon },
-    { name: "Flask", icon: FlaskOriginalIcon },
+    { name: "Flask", icon: FlaskOriginalIcon, mono: true },
   ],
 };
 
@@ -71,7 +85,10 @@ export default function Home(): React.ReactNode {
                    hover:border-[color-mix(in_srgb,var(--foreground)_35%,transparent)]
                    hover:bg-[color-mix(in_srgb,var(--foreground)_9%,transparent)]"
                     >
-                      {Icon && <Icon size="18px" />}
+                      <Icon
+                        size="18px"
+                        {...(skill.mono && { color: "currentColor", fill: "currentColor" })}
+                      />
                       <span>{skill.name}</span>
                     </div>
                   );
