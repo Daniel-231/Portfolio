@@ -8,15 +8,20 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="flex-1 relative z-10 flex flex-col items-start gap-6 py-6 lg:py-12 animate-fade-in">
+    <main className="flex-1 relative z-10 flex flex-col items-start gap-6 pt-10 lg:pt-16 animate-fade-in">
       <p className="text-xs font-medium tracking-[2px] uppercase opacity-60">
         Error 404
       </p>
 
-      <h2 className="font-medium text-2xl">This page does not exist.</h2>
+      <h1
+        className="font-bold leading-none"
+        style={{ fontSize: "clamp(2.25rem, 5vw, 3.5rem)" }}
+      >
+        Page not found
+      </h1>
 
       <p className="text-sm opacity-75 leading-relaxed max-w-xl">
-        The link is broken or the page has moved.
+        This page does not exist. The link is broken or the page has moved.
       </p>
 
       <Link

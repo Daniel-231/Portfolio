@@ -126,6 +126,40 @@ body::before {
   opacity: 0.65;
 }
 
+/* ====================== ACCESSIBILITY ====================== */
+/* One keyboard focus ring for every link and button, in the text colour so it
+   shows on both themes */
+:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+/* Visitors who ask their system for less motion: fades, slides and hover
+   transitions finish instantly instead of animating */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ====================== THEME TOGGLE ====================== */
+/* The icon follows <html data-theme> in CSS, so it is right on first paint
+   instead of swapping after hydration */
+.theme-icon-light,
+[data-theme="light"] .theme-icon-dark {
+  display: none;
+}
+
+[data-theme="light"] .theme-icon-light {
+  display: block;
+}
+
 /* ====================== CV POP-UP ====================== */
 /* Stop the page behind the pop-up from scrolling while it is open */
 html:has(.cv-dialog[open]) {
@@ -168,12 +202,6 @@ html:has(.cv-dialog[open]) {
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cv-dialog[open] {
-    animation: none;
   }
 }
 

@@ -11,10 +11,13 @@ export const metadata: Metadata = {
 
 export default function Experience(): React.ReactNode {
     return (
-        <main className="flex-1 relative z-10 flex flex-col gap-12 py-6 lg:py-12 animate-fade-in">
-            <p className="text-xs font-medium tracking-[2px] uppercase opacity-60">
+        <main className="flex-1 relative z-10 flex flex-col gap-8 lg:gap-12 pt-10 lg:pt-16 animate-fade-in">
+            <h1
+                className="font-bold leading-none"
+                style={{ fontSize: "clamp(2.25rem, 5vw, 3.5rem)" }}
+            >
                 Experience
-            </p>
+            </h1>
 
             <div className="grid grid-cols-1 gap-6">
                 {experiences.map((exp, i) => (
@@ -26,7 +29,7 @@ export default function Experience(): React.ReactNode {
                         <p className="text-xs tracking-[1px] uppercase opacity-50 mb-3">
                             {exp.period}
                         </p>
-                        <p className="font-medium text-2xl mb-1">{exp.title}</p>
+                        <h2 className="font-medium text-2xl mb-1">{exp.title}</h2>
                         <p className="text-sm opacity-60 mb-6">
                             {exp.company} • {exp.location}
                         </p>

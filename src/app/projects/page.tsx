@@ -11,10 +11,13 @@ export const metadata: Metadata = {
 
 export default function Projects(): React.ReactNode {
     return (
-        <main className="flex-1 relative z-10 flex flex-col gap-12 py-6 lg:py-12 animate-fade-in">
-            <p className="text-xs font-medium tracking-widest uppercase opacity-40 mb-6">
-                Personal Projects
-            </p>
+        <main className="flex-1 relative z-10 flex flex-col gap-8 lg:gap-12 pt-10 lg:pt-16 animate-fade-in">
+            <h1
+                className="font-bold leading-none"
+                style={{ fontSize: "clamp(2.25rem, 5vw, 3.5rem)" }}
+            >
+                Projects
+            </h1>
 
             <div className="grid grid-cols-1 gap-6">
                 {projects.map((project, i) => (
@@ -33,9 +36,9 @@ export default function Projects(): React.ReactNode {
                         <p className="text-xs font-medium tracking-widest uppercase opacity-40 mb-3">
                             {project.period}
                         </p>
-                        <p className="font-medium text-lg mb-3 group-hover:text-[color-mix(in_srgb,var(--foreground)_80%,transparent)] transition-colors">
+                        <h2 className="font-medium text-lg mb-3 group-hover:text-[color-mix(in_srgb,var(--foreground)_80%,transparent)] transition-colors">
                             {project.title}
-                        </p>
+                        </h2>
                         <p className="text-sm opacity-60 leading-relaxed mb-5">
                             {project.description}
                         </p>

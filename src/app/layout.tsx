@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import Sidebar from "@/app/components/Sidebar";
+import SiteHeader from "@/app/components/SiteHeader";
+import SiteFooter from "@/app/components/SiteFooter";
+import CvDialog from "@/app/components/CvDialog";
 import CvContent from "@/app/components/CvContent";
-import { ThemeSwitcherProvider } from "./components/ThemeSwitcher";
 import { DM_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -72,14 +73,14 @@ export const metadata: Metadata = {
 
 // Tints the mobile browser chrome (status bar / toolbar) so it matches the page
 // instead of showing white bars. The theme here is a manual toggle rather than
-// prefers-color-scheme, so a single tag that ThemeSwitcher rewrites on switch
+// prefers-color-scheme, so a single tag that ThemeToggle rewrites on switch
 // stays correct where media-scoped tags would follow the OS instead.
 export const viewport: Viewport = {
   themeColor: "#0a0a0a",
 };
 
 // Runs while the HTML is parsed, before first paint, so a saved or OS-preferred
-// light theme never flashes dark. Keep the logic in sync with ThemeSwitcher.
+// light theme never flashes dark. Keep the logic in sync with ThemeToggle.
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
 export default function RootLayout({
@@ -99,10 +100,13 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col">
-        <ThemeSwitcherProvider>
-          <Sidebar cv={<CvContent />} />
-          {children}
-        </ThemeSwitcherProvider>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+        {/* The CV is rendered on the server and slotted into the pop-up */}
+        <CvDialog>
+          <CvContent />
+        </CvDialog>
       </body>
     </html>
   );
