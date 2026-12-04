@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.5 12 232 232">
+  <title>Daniil Klimenko</title>
+  <!-- Browser-tab icon: the "dk" logo, a lowercase d and k sharing one stem.
+       Dark on light tab bars, white on dark ones. This follows the browser's
+       own colour scheme, not the site's theme button.
+       Drawn on a 256 grid with a stroke of 32; the viewBox is cropped close to
+       the mark so it fills the tab icon. The same drawing is used in the page
+       header: components/Logo.tsx. Keep the two in step. -->
+  <style>
+    path { fill: #111111; }
+    @media (prefers-color-scheme: dark) {
+      path { fill: #ffffff; }
+    }
+  </style>
+  <path d="M16 160A64 64 0 1 1 144 160A64 64 0 1 1 16 160Z M48 160A32 32 0 1 0 112 160A32 32 0 1 0 48 160Z M112 32H144V224H112Z M194 96H237L173 160H130Z M130 160H173L237 224H194Z"/>
+</svg>
