@@ -155,7 +155,9 @@ body::before {
   background-size: 28px 28px;
   pointer-events: none;
   z-index: -1;
-  opacity: 0.65;
+  /* How visible the dots are, in both themes at once. Their colour is
+     --grid-color at the top of this file. */
+  opacity: 0.85;
 }
 
 /* ====================== SHARED COMPONENTS ====================== */

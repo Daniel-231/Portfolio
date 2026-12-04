@@ -5,7 +5,7 @@ import StructuredData from "@/app/components/StructuredData";
 import SiteFooter from "@/app/components/SiteFooter";
 import CvDialog from "@/app/components/CvDialog";
 import CvContent from "@/app/components/CvContent";
-import { DM_Sans } from "next/font/google";
+import { DM_Sans, Sora } from "next/font/google";
 import "./globals.css";
 
 
@@ -28,6 +28,14 @@ const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
   weight: ["400", "500", "700"],
+});
+
+// Only for the name in the site header, next to the logo (see SiteHeader).
+// Sora's round, wide letters echo the logo's circle and straight strokes.
+// It is a variable font, so one file covers every weight.
+const sora = Sora({
+  variable: "--font-sora",
+  subsets: ["latin"],
 });
 
 
@@ -95,7 +103,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme={"dark"}
-      className={`${dmSans.variable} h-full antialiased`} // Passing Fonts
+      className={`${dmSans.variable} ${sora.variable} h-full antialiased`} // Passing Fonts
       suppressHydrationWarning // the inline script may change data-theme before hydration
     >
       <head>
