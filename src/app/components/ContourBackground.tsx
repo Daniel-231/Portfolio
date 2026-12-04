@@ -8,10 +8,13 @@ import React from "react";
 // JavaScript runs in the browser for this.
 //
 // Colour and position live in globals.css ("PAGE BACKGROUND").
+//
+// BOX, clusters and ringPath are exported because the share image
+// (app/opengraph-image.tsx) draws the same lines.
 
 // Each cluster is drawn in a 1000 x 1000 box with its centre on one corner, so
 // a quarter of every ring is visible.
-const BOX = 1000;
+export const BOX = 1000;
 
 type Corner = "top-right" | "bottom-left";
 
@@ -25,7 +28,7 @@ type Cluster = {
   phase: number;
 };
 
-const clusters: Cluster[] = [
+export const clusters: Cluster[] = [
   { corner: "top-right", firstRing: 150, ringGap: 62, ringCount: 14, phase: 0.6 },
   { corner: "bottom-left", firstRing: 170, ringGap: 70, ringCount: 9, phase: 2.4 },
 ];
@@ -48,7 +51,7 @@ const wobble = (angle: number, phase: number) =>
 
 // One ring as an SVG path: the visible quarter, plus a little extra at each
 // end so the line runs off the edge of the box instead of stopping inside it.
-function ringPath(cluster: Cluster, ring: number): string {
+export function ringPath(cluster: Cluster, ring: number): string {
   const { cx, cy, startAngle } = corners[cluster.corner];
   const radius = cluster.firstRing + ring * cluster.ringGap;
 
