@@ -2,6 +2,8 @@
 
 Modern, minimalistic personal portfolio website built with **Next.js 16**, **TypeScript**, **Tailwind CSS**, and custom design.
 
+**Live site:** [daniilklimenko.com](https://daniilklimenko.com)
+
 ## 🛠 Tech Stack
 
 **Frontend:**

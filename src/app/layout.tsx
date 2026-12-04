@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import ContourBackground from "@/app/components/ContourBackground";
 import SiteHeader from "@/app/components/SiteHeader";
+import StructuredData from "@/app/components/StructuredData";
 import SiteFooter from "@/app/components/SiteFooter";
 import CvDialog from "@/app/components/CvDialog";
 import CvContent from "@/app/components/CvContent";
@@ -110,6 +111,8 @@ export default function RootLayout({
         <CvDialog>
           <CvContent />
         </CvDialog>
+        {/* Invisible: tells search engines who and what the site is about */}
+        <StructuredData />
       </body>
     </html>
   );
