@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import ContourBackground from "@/app/components/ContourBackground";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
 import CvDialog from "@/app/components/CvDialog";
@@ -100,6 +101,8 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col">
+        {/* Decorative page background, behind everything else */}
+        <ContourBackground />
         <SiteHeader />
         {children}
         <SiteFooter />

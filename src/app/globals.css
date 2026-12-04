@@ -16,8 +16,8 @@
   --foreground: #ededed;
   --grid-color: rgba(55, 65, 81, 0.18);
   --accent: #a855f7;
-  --accent-soft: rgba(168, 85, 247, 0.12);
   --surface: #141416;
+  --contour-color: rgba(255, 255, 255, 0.075);
 
   /* Cards (see .card below) */
   --card-bg: rgba(255, 255, 255, 0.05);
@@ -35,8 +35,8 @@
   --foreground: #0f172a;
   --grid-color: rgba(15, 23, 42, 0.09);
   --accent: #6d28d9;
-  --accent-soft: rgba(109, 40, 217, 0.07);
   --surface: #ffffff;
+  --contour-color: rgba(15, 23, 42, 0.09);
 
   --card-bg: rgba(255, 255, 255, 0.92);
   --card-bg-hover: #ffffff;
@@ -89,47 +89,64 @@ body {
   color: var(--foreground);
   font-family: var(--font-dm-sans), system-ui, sans-serif;
   position: relative;
-  /* Own stacking context: the two background layers below (z-index < 0) then
-     paint above body's background and below the content. Without it they end
-     up behind the background and disappear. */
+  /* Own stacking context: the two background layers (contour lines and dot
+     grid, both z-index < 0) then paint above body's background and below the
+     content. Without it they end up behind the background and disappear. */
   isolation: isolate;
   overflow-x: hidden;
   min-height: 100vh;
   min-height: 100dvh;
 }
 
-/* Dark Mode Gradient, pinned to the screen so every screenful looks the same.
-   A fixed layer as tall as the largest viewport keeps covering the screen
-   while mobile browser toolbars collapse, where background-attachment: fixed
-   leaves gaps. */
-body::after {
-  content: '';
+/* ====================== PAGE BACKGROUND ====================== */
+/* A flat colour (--background, set on body above) with two layers on top:
+   contour lines in two corners, then the dot grid. No gradients.
+   The lines are drawn by components/ContourBackground.tsx. */
+
+/* Pinned to the screen, so every screenful looks the same while the content
+   scrolls over it. As tall as the largest viewport (lvh), so it keeps covering
+   the screen while mobile browser toolbars collapse. */
+.contour-bg {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100vh;
   height: 100lvh;
-  background:
-    radial-gradient(at 35% 25%, var(--accent-soft) 0%, transparent 65%),
-    linear-gradient(145deg, var(--background) 0%, #111111 45%, #1a1a2e 80%, var(--background) 100%);
+  overflow: hidden;
   pointer-events: none;
   z-index: -2;
 }
 
-/* Light mode paints its own gradient on body */
-[data-theme="light"] body::after {
-  display: none;
+/* One group of lines. Square, and it grows with the screen between a size
+   that still reads on a phone and one that does not swamp a wide monitor. */
+.contour-cluster {
+  position: absolute;
+  aspect-ratio: 1;
+  fill: none;
+  stroke: var(--contour-color);
+  stroke-width: 1px;
 }
 
-/* Light Mode - Much cleaner gradient */
-[data-theme="light"] body {
-  background:
-    radial-gradient(at 40% 20%, rgba(124, 58, 237, 0.06) 0%, transparent 50%),
-    linear-gradient(145deg, #f8f9fa 0%, #f1f1f1 50%, #e8e8e8 100%);
+/* Keep the lines 1px thin however large the cluster is drawn */
+.contour-cluster path {
+  vector-effect: non-scaling-stroke;
 }
 
-/* Grid overlay */
+.contour-top-right {
+  top: 0;
+  right: 0;
+  width: clamp(20rem, 60vw, 58rem);
+}
+
+.contour-bottom-left {
+  bottom: 0;
+  left: 0;
+  width: clamp(14rem, 38vw, 36rem);
+}
+
+/* Dot grid, above the contour lines. (radial-gradient is only how CSS draws
+   one small dot; it is repeated every 28px and nothing fades.) */
 body::before {
   content: '';
   position: absolute;
