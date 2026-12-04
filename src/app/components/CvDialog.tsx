@@ -12,6 +12,14 @@ const getDialog = () =>
 const openCv = () => {
   const dialog = getDialog();
   if (!dialog || dialog.open) return;
+
+  // Width of the page scrollbar (0 if there is none). globals.css pads the
+  // page by this much while the pop-up is open, so hiding the scrollbar does
+  // not make the page jump sideways.
+  const root = document.documentElement;
+  const scrollbarWidth = window.innerWidth - root.clientWidth;
+  root.style.setProperty("--scrollbar-width", `${scrollbarWidth}px`);
+
   dialog.showModal();
   // Always start at the top. The browser keeps the scroll position of a closed
   // dialog, so without this it reopens wherever the last visit stopped.

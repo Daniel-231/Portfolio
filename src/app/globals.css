@@ -77,9 +77,6 @@
 html {
   background-color: var(--background);
   min-height: 100%;
-  /* Keep the scrollbar's space reserved. The CV pop-up locks page scrolling,
-     and without this the page would jump sideways as the scrollbar goes. */
-  scrollbar-gutter: stable;
 }
 
 body {
@@ -237,9 +234,14 @@ body::before {
 /* Markup lives in components/CvDialog.tsx: a fixed top bar (.cv-dialog-bar)
    above the scrolling CV (.cv-dialog-body). */
 
-/* Stop the page behind the pop-up from scrolling while it is open */
+/* Stop the page behind the pop-up from scrolling while it is open.
+   Locking the scroll removes the page scrollbar, which would make the page
+   jump sideways by the scrollbar's width. CvDialog.tsx measures that width
+   into --scrollbar-width just before opening, and the padding here fills the
+   gap. It is 0 on pages with no scrollbar and on phones. */
 html:has(.cv-dialog[open]) {
   overflow: hidden;
+  padding-right: var(--scrollbar-width, 0px);
 }
 
 .cv-dialog {
@@ -298,6 +300,7 @@ html:has(.cv-dialog[open]) {
    Printing a normal page (pop-up closed) is left alone. */
 @media print {
   html:has(.cv-dialog[open]) {
+    padding-right: 0;
     color-scheme: light;
     --background: #ffffff;
     --foreground: #111111;
