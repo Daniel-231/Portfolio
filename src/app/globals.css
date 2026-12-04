@@ -5,7 +5,11 @@
   --color-foreground: #ededed;
 }
 
-/* ====================== DARK MODE (Default) ====================== */
+/* ====================== THEME COLOURS ====================== */
+/* Every colour that differs between the themes is a variable here, so
+   components never need their own light-mode overrides. */
+
+/* Dark (default) */
 :root {
   color-scheme: dark;
   --background: #0a0a0a;
@@ -14,9 +18,17 @@
   --accent: #a855f7;
   --accent-soft: rgba(168, 85, 247, 0.12);
   --surface: #141416;
+
+  /* Cards (see .card below) */
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-bg-hover: rgba(255, 255, 255, 0.1);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-border-hover: rgba(255, 255, 255, 0.3);
+  --card-shadow: none;
+  --card-shadow-hover: none;
 }
 
-/* ====================== ====================== */
+/* Light */
 [data-theme="light"] {
   color-scheme: light;
   --background: #f8f9fa;
@@ -24,22 +36,14 @@
   --grid-color: rgba(15, 23, 42, 0.09);
   --accent: #6d28d9;
   --accent-soft: rgba(109, 40, 217, 0.07);
-  --card-border: rgba(15, 23, 42, 0.12);
-  --card-bg: rgba(255, 255, 255, 0.92);
   --surface: #ffffff;
-}
 
-/* cards in light mode */
-[data-theme="light"] .group {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.12);
-}
-
-[data-theme="light"] .group:hover {
-  background: #ffffff;
-  border-color: rgba(109, 40, 217, 0.25);
-  box-shadow: 0 20px 40px -15px rgba(109, 40, 217, 0.15);
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --card-bg-hover: #ffffff;
+  --card-border: rgba(15, 23, 42, 0.12);
+  --card-border-hover: rgba(109, 40, 217, 0.25);
+  --card-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.12);
+  --card-shadow-hover: 0 20px 40px -15px rgba(109, 40, 217, 0.15);
 }
 
 /* Better button borders in light mode */
@@ -57,6 +61,15 @@
   opacity: 1 !important;
 }
 
+/* While ThemeToggle swaps the theme it sets this attribute for an instant.
+   Cards and buttons have hover transitions; without this they would fade to
+   the new colours while the page behind them changes at once. */
+[data-theme-switching] *,
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+  transition: none !important;
+}
+
 
 /* ====================== GLOBAL STYLES ====================== */
 /* The root element paints the canvas, so overscroll bounce and the area behind
@@ -64,11 +77,16 @@
 html {
   background-color: var(--background);
   min-height: 100%;
+  /* Keep the scrollbar's space reserved. The CV pop-up locks page scrolling,
+     and without this the page would jump sideways as the scrollbar goes. */
+  scrollbar-gutter: stable;
 }
 
 body {
+  /* Side padding grows in steps with the screen: 16px on phones, 32px from
+     640px, 48px from 768px, 80px from 1024px. */
   padding: 2rem 1rem;
-  @apply lg:px-20 lg:py-16;
+  @apply sm:px-8 md:px-12 lg:px-20 lg:py-16;
 
   background-color: var(--background);
   color: var(--foreground);
@@ -109,7 +127,7 @@ body::after {
 
 /* Light Mode - Much cleaner gradient */
 [data-theme="light"] body {
-  background: 
+  background:
     radial-gradient(at 40% 20%, rgba(124, 58, 237, 0.06) 0%, transparent 50%),
     linear-gradient(145deg, #f8f9fa 0%, #f1f1f1 50%, #e8e8e8 100%);
 }
@@ -124,6 +142,61 @@ body::before {
   pointer-events: none;
   z-index: -1;
   opacity: 0.65;
+}
+
+/* ====================== SHARED COMPONENTS ====================== */
+/* In Tailwind's "components" layer, so a utility class on the same element
+   (p-6, mb-3, ...) still wins over these defaults. */
+@layer components {
+  /* The one card look, used on Home, Projects and Experience. Colours come
+     from the --card-* variables above, so both themes are covered. */
+  .card {
+    display: block;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+  }
+
+  @media (width >= 40rem) {
+    .card {
+      padding: 2rem;
+    }
+  }
+
+  /* Add to a .card that is a link. Only clickable cards react to the pointer,
+     so a card that lifts on hover always leads somewhere. */
+  .card-link {
+    transition:
+      transform 0.3s,
+      background-color 0.3s,
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .card-link:hover {
+    transform: scale(1.02);
+    background: var(--card-bg-hover);
+    border-color: var(--card-border-hover);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .card-link:active {
+    transform: scale(0.98);
+  }
+
+  /* Small uppercase label: section names, dates, card categories.
+     60% is the lowest opacity that keeps small text at the WCAG AA contrast
+     of 4.5:1 on both themes. Do not go below it for text. */
+  .eyebrow {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.125em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
 }
 
 /* ====================== ACCESSIBILITY ====================== */
@@ -161,6 +234,9 @@ body::before {
 }
 
 /* ====================== CV POP-UP ====================== */
+/* Markup lives in components/CvDialog.tsx: a fixed top bar (.cv-dialog-bar)
+   above the scrolling CV (.cv-dialog-body). */
+
 /* Stop the page behind the pop-up from scrolling while it is open */
 html:has(.cv-dialog[open]) {
   overflow: hidden;
@@ -171,8 +247,9 @@ html:has(.cv-dialog[open]) {
   width: min(100% - 2rem, 52rem);
   max-width: none;
   max-height: min(100dvh - 2rem, 64rem);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  /* The box itself never scrolls, only .cv-dialog-body does. That keeps the
+     scrollbar inside the rounded corners. */
+  overflow: hidden;
   border-radius: 1.5rem;
   border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
   background: var(--surface);
@@ -180,18 +257,28 @@ html:has(.cv-dialog[open]) {
   box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
 }
 
+/* Only while open: a closed <dialog> must keep its default display: none */
+.cv-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: cvIn 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 .cv-dialog::backdrop {
   background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(4px);
 }
 
-/* Solid bar so CV text does not show through while scrolling */
 .cv-dialog-bar {
-  background: var(--surface);
+  flex: none;
 }
 
-.cv-dialog[open] {
-  animation: cvIn 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+.cv-dialog-body {
+  flex: 1 1 auto;
+  min-height: 0; /* lets a flex child shrink below its content and scroll */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
 
 @keyframes cvIn {
@@ -205,18 +292,81 @@ html:has(.cv-dialog[open]) {
   }
 }
 
-/* ====================== ANIMATIONS ====================== */
-@keyframes fadeInUp {
-  from { 
-    opacity: 0; 
-    transform: translateY(40px); 
+/* ====================== PRINTING THE CV ====================== */
+/* The Print button in the pop-up calls window.print(). With the pop-up open,
+   only the CV goes on paper: black on white, full width, no site chrome.
+   Printing a normal page (pop-up closed) is left alone. */
+@media print {
+  html:has(.cv-dialog[open]) {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #111111;
+    --surface: #ffffff;
+    --accent: #6d28d9;
+    background: #ffffff;
+    overflow: visible;
   }
-  to { 
-    opacity: 1; 
-    transform: translateY(0); 
+
+  html:has(.cv-dialog[open]) body {
+    display: block;
+    padding: 0;
+    min-height: 0;
+    background: none;
+  }
+
+  /* Hide the page behind the pop-up, including the two background layers */
+  html:has(.cv-dialog[open]) body > :not(.cv-dialog),
+  html:has(.cv-dialog[open]) body::before,
+  html:has(.cv-dialog[open]) body::after {
+    display: none;
+  }
+
+  /* Let the CV flow over as many pages as it needs */
+  .cv-dialog[open] {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto 0;
+    margin: 0;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    animation: none;
+  }
+
+  .cv-dialog::backdrop,
+  .cv-dialog-bar {
+    display: none;
+  }
+
+  .cv-dialog-body {
+    overflow: visible;
+    padding: 0;
+  }
+
+  /* Switch to the print colours at once: a colour caught mid-fade would
+     print too pale */
+  html:has(.cv-dialog[open]) * {
+    transition: none !important;
+  }
+}
+
+/* ====================== ANIMATIONS ====================== */
+/* Page content eases in on each navigation. Kept short and small so the page
+   is readable almost at once. */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 .animate-fade-in {
-  animation: fadeInUp 0.85s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  animation: fadeInUp 0.4s ease-out both;
 }

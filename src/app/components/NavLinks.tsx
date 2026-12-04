@@ -10,8 +10,12 @@ const links = [
   { href: "/experience", label: "Experience" },
 ];
 
+// py-3 makes each link 44px tall, the smallest size that is comfortable to
+// tap. focus-visible:opacity-100 keeps the keyboard focus ring at full strength
+// on the dimmed (not current) links.
 const itemClass =
-  "block px-3 py-2 rounded-md text-sm font-medium tracking-wide transition-opacity hover:opacity-100";
+  "block px-3 py-3 rounded-md text-sm font-medium tracking-wide transition-opacity " +
+  "hover:opacity-100 focus-visible:opacity-100";
 
 export default function NavLinks(): React.ReactNode {
   const pathname = usePathname();

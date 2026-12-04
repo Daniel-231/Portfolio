@@ -45,9 +45,20 @@ export default function ThemeToggle(): React.ReactNode {
   }, []);
 
   const toggleTheme = () => {
-    const current = document.documentElement.getAttribute("data-theme");
-    const next: Theme = current === "light" ? "dark" : "light";
+    const root = document.documentElement;
+    const next: Theme = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+
+    // Change every colour in one step. Cards and buttons have hover
+    // transitions that would otherwise fade to the new theme while the page
+    // behind them switches at once. globals.css turns transitions off while
+    // this attribute is set.
+    root.setAttribute("data-theme-switching", "");
     applyTheme(next);
+    // Reading a computed style makes the browser apply the new colours now,
+    // while transitions are still off.
+    void window.getComputedStyle(root).color;
+    root.removeAttribute("data-theme-switching");
+
     try {
       localStorage.setItem("theme", next);
     } catch {
@@ -60,7 +71,8 @@ export default function ThemeToggle(): React.ReactNode {
       type="button"
       onClick={toggleTheme}
       aria-label="Switch between light and dark theme"
-      className="px-3 py-2 rounded-xl border border-current cursor-pointer"
+      // size-11: 44px square, the smallest size that is comfortable to tap
+      className="inline-flex items-center justify-center size-11 rounded-xl border border-current cursor-pointer"
     >
       <Lightbulb size={16} aria-hidden="true" className="theme-icon-dark" />
       <LightbulbOff size={16} aria-hidden="true" className="theme-icon-light" />

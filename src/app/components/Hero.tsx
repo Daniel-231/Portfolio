@@ -4,7 +4,7 @@ import { CvButton } from "@/app/components/CvDialog";
 import { profile } from "@/app/data/profile";
 
 const outlineButton =
-  "px-6 py-3 rounded-md font-medium text-sm tracking-wide opacity-60 hover:opacity-100 transition-opacity";
+  "px-6 py-3 rounded-md font-medium text-sm tracking-wide opacity-60 hover:opacity-100 focus-visible:opacity-100 transition-opacity";
 const outlineStyle = { border: "1px solid var(--foreground)" };
 
 // Home page intro. The other pages get the compact header only.

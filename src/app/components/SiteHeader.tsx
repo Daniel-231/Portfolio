@@ -8,8 +8,9 @@ import { profile } from "@/app/data/profile";
 // From 640px up it is a single row.
 export default function SiteHeader(): React.ReactNode {
   return (
-    <header className="relative z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-      <Link href="/" className="font-bold text-lg tracking-tight">
+    <header className="relative z-10 flex flex-wrap items-center justify-between gap-x-6">
+      {/* min-h-11: a 44px tall tap area around the name */}
+      <Link href="/" className="inline-flex items-center min-h-11 font-bold text-lg tracking-tight">
         {profile.name}
       </Link>
 
