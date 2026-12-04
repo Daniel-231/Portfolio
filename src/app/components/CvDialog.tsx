@@ -94,10 +94,15 @@ export default function CvDialog({ children }: { children: React.ReactNode }): R
           <button
             type="button"
             onClick={() => window.print()}
-            className={`${barButton} px-4`}
+            className={`${barButton} px-3 sm:px-4`}
           >
             <Printer size={16} aria-hidden="true" />
-            Print / PDF
+            {/* Phones show just "PDF" to keep the button small. "Print / " is
+                still there for screen readers, so the button has one name
+                at every size. */}
+            <span>
+              <span className="sr-only sm:not-sr-only">Print / </span>PDF
+            </span>
           </button>
           <button
             type="button"
